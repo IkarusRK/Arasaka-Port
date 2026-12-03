@@ -1,57 +1,94 @@
 package com.AnotherFall.Arasaka.Controller;
-import com.AnotherFall.Arasaka.Registry.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.http.ResponseEntity;
+
+import com.AnotherFall.Arasaka.Registry.Classe;
+import com.AnotherFall.Arasaka.Registry.CidadaoService;
+import com.AnotherFall.Arasaka.Registry.NivelAcesso;
+import com.AnotherFall.Arasaka.Registry.dto.CidadaoRequestDTO;
+import com.AnotherFall.Arasaka.Registry.dto.CidadaoResponseDTO;
+import com.AnotherFall.Arasaka.Registry.dto.RegistryStatsDTO;
+import jakarta.validation.Valid;
+import java.net.URI;
 import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/cidadaos")
-@CrossOrigin(origins = "*")
 public class CidadaoController {
 
-    @Autowired
-    private CidadaoService cidadaoService;
+    private final CidadaoService cidadaoService;
+
+    public CidadaoController(CidadaoService cidadaoService) {
+        this.cidadaoService = cidadaoService;
+    }
 
     @GetMapping
-    public List<Cidadao> listarTodos() {
-        return cidadaoService.findAll();
+    public List<CidadaoResponseDTO> listarTodos() {
+        return cidadaoService.listarTodos();
     }
-    
+
+    @GetMapping("/stats")
+    public RegistryStatsDTO estatisticas() {
+        return cidadaoService.obterEstatisticas();
+    }
+
     @GetMapping("/search")
-    public ResponseEntity<Cidadao> buscar(@RequestParam String query) {
-        return cidadaoService.buscarPorNomeOuHwid(query)
-                .map(ResponseEntity::ok) // Se encontrar, retorna o cidadão com status 200 OK
-                .orElse(ResponseEntity.notFound().build()); // Se não encontrar, retorna status 404 Not Found
+    public List<CidadaoResponseDTO> buscar(@RequestParam(defaultValue = "") String query) {
+        return cidadaoService.buscarPorNomeOuHwid(query);
     }
 
     @GetMapping("/{id}")
-    public Cidadao buscarPorId(@PathVariable Long id) {
-        return cidadaoService.findById(id).orElse(null);
+    public ResponseEntity<CidadaoResponseDTO> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(cidadaoService.buscarPorId(id));
     }
 
     @PostMapping
-    public Cidadao salvar(@RequestBody Cidadao cidadao) {
-        return cidadaoService.salvar(cidadao);
+    public ResponseEntity<CidadaoResponseDTO> salvar(@Valid @RequestBody CidadaoRequestDTO request) {
+        CidadaoResponseDTO criado = cidadaoService.registrar(request);
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(criado.id())
+                .toUri();
+        return ResponseEntity.created(location).body(criado);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CidadaoResponseDTO> atualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody CidadaoRequestDTO request) {
+        return ResponseEntity.ok(cidadaoService.atualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public void deletar(@PathVariable Long id) {
-        cidadaoService.deleteById(id);
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        cidadaoService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/classe/{classe}")
-    public List<Cidadao> buscarPorClasse(@PathVariable Classe classe) {
+    public List<CidadaoResponseDTO> buscarPorClasse(@PathVariable Classe classe) {
         return cidadaoService.buscarPorClasse(classe);
     }
 
     @GetMapping("/nivel/{nivel}")
-    public List<Cidadao> buscarPorNivel(@PathVariable NivelAcesso nivel) {
+    public List<CidadaoResponseDTO> buscarPorNivel(@PathVariable NivelAcesso nivel) {
         return cidadaoService.buscarPorNivel(nivel);
     }
 
     @GetMapping("/filtro")
-    public List<Cidadao> buscarPorClasseOuNivel(@RequestParam Classe classe, @RequestParam NivelAcesso nivel) {
+    public List<CidadaoResponseDTO> buscarPorClasseOuNivel(
+            @RequestParam Classe classe,
+            @RequestParam NivelAcesso nivel) {
         return cidadaoService.buscarPorClasseOuNivel(classe, nivel);
     }
 }

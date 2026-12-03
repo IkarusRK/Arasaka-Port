@@ -1,15 +1,20 @@
-package com.AnotherFall.Arasaka.Registry; // Use o seu nome de pacote
+package com.AnotherFall.Arasaka.Registry;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
-
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CidadaoRepository extends JpaRepository<Cidadao, Long> {
 
     List<Cidadao> findByClasseOrNivelAcesso(Classe classe, NivelAcesso nivelAcesso);
-    List<Cidadao> findByClasse(Classe classe);
-    List<Cidadao> findByNivelAcesso(NivelAcesso nivelAcesso);
-    Optional<Cidadao> findByNomeIgnoreCaseOrHwidSoc(String nome, String hwidSoc);
 
+    List<Cidadao> findByClasse(Classe classe);
+
+    List<Cidadao> findByNivelAcesso(NivelAcesso nivelAcesso);
+
+    List<Cidadao> findByNomeContainingIgnoreCaseOrHwidSocIgnoreCase(String nome, String hwidSoc);
+
+    Optional<Cidadao> findByHwidSoc(String hwidSoc);
+
+    boolean existsByHwidSoc(String hwidSoc);
 }

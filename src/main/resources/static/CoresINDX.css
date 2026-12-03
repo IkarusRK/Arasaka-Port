@@ -1,10 +1,14 @@
-
 :root {
   --arasaka-red: #ff003c;
-  --arasaka-black: #0a0a0a;
-  --arasaka-dark-gray: #1a1a1a;
-  --arasaka-medium-gray: #555555;
-  --arasaka-light-gray: #e0e0e0;
+  --arasaka-red-soft: rgba(255, 0, 60, 0.16);
+  --arasaka-cyan: #2de2e6;
+  --arasaka-bg: #07080b;
+  --arasaka-surface: #111319;
+  --arasaka-surface-elevated: #171a22;
+  --arasaka-border: #2a2f3d;
+  --arasaka-text: #eceff4;
+  --arasaka-muted: #8b93a7;
+  --arasaka-ok: #34d399;
 }
 
 *,
@@ -13,132 +17,190 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
+html,
+body {
+  min-height: 100%;
+  margin: 0;
 }
-
-
 
 body {
   font-family: 'Rajdhani', sans-serif;
-  background-color: var(--arasaka-black);
-  color: var(--arasaka-light-gray);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 1px 2px;
-  margin: 0;
-  padding: 1rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+  background-color: var(--arasaka-bg);
+  color: var(--arasaka-text);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 0, 60, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 88%, rgba(45, 226, 230, 0.06), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 3px, 36px 36px;
+  padding: 1.5rem;
 }
 
-
-
-.arasaka-corner-logo {
+.cyber-grid-overlay {
   position: fixed;
-  top: 1.5rem;
-  left: 1.5rem;
-  width: 100px;
-  height: auto;
-  z-index: 10;
-  opacity: 0.85;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 0, 60, 0.025) 50%, transparent 100%);
+  z-index: 0;
 }
 
+.mono,
+.mono-tag {
+  font-family: 'Roboto Mono', monospace;
+}
 
-.form-container {
-  background-color: var(--arasaka-dark-gray);
-  padding: 2rem;
-  border: 1px solid var(--arasaka-medium-gray);
-  box-shadow: 0 0 15px rgba(255, 0, 60, 0.2);
-  width: 100%;
-  max-width: 550px;
+.mono-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--arasaka-red);
+  border: 1px solid rgba(255, 0, 60, 0.45);
+  background: rgba(255, 0, 60, 0.08);
+  padding: 0.18rem 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Topbar corporativa */
+.corp-topbar {
   position: relative;
-  border-radius: 6px;
-}
-
-
-.form-container h1 {
-  text-align: center;
-  color: var(--arasaka-light-gray);
-  margin: 0 0 1.5rem 0;
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--arasaka-red);
-  padding-bottom: 0.5rem;
-}
-
-.form-group {
-  margin-bottom: 1.25rem;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 0 auto 1.75rem auto;
+  padding: 0.85rem 1.25rem;
+  background: rgba(17, 19, 25, 0.92);
+  border: 1px solid var(--arasaka-border);
+  border-left: 3px solid var(--arasaka-red);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.form-group label {
-  margin-bottom: 0.5rem;
-  color: var(--arasaka-light-gray);
-  font-weight: 600;
-  font-size: 0.95rem;
+.corp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.arasaka-logo {
+  width: 54px;
+  height: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 60, 0.35));
+}
+
+.corp-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--arasaka-text);
+}
+
+.corp-subtitle {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--arasaka-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--arasaka-ok);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  padding: 0.35rem 0.7rem;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--arasaka-ok);
+  box-shadow: 0 0 8px var(--arasaka-ok);
+}
+
+/* Cards Cyberpunk chanfrados */
+.cyber-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(160deg, rgba(23, 26, 34, 0.96), rgba(14, 16, 22, 0.98));
+  border: 1px solid var(--arasaka-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--arasaka-border);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.95rem;
 }
 
-/* Inputs e selects */
-
-.form-group input,
-.form-group select,
-form input[type="text"],
-form input[type="number"],
-form input[type="password"] {
-  padding: 0.75rem;
-  background-color: var(--arasaka-black);
-  border: 1px solid var(--arasaka-medium-gray);
-  color: var(--arasaka-light-gray);
-  font-size: 1rem;
-  font-family: 'Rajdhani', sans-serif;
-  border-radius: 3px;
+.panel-header h1,
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
-/* Foco */
-
-.form-group input:focus,
-.form-group select:focus,
-form input[type="text"]:focus,
-form input[type="password"]:focus,
-form input[type="number"]:focus {
-  outline: none;
-  border-color: var(--arasaka-red);
-  box-shadow: 0 0 6px rgba(255, 0, 60, 0.14);
+/* Layout principal 2 colunas */
+.terminal-layout {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
 }
 
-/* Placeholder */
-
-.form-group input::placeholder,
-form input::placeholder {
-  color: var(--arasaka-medium-gray);
+.dossier-panel,
+.form-container {
+  padding: 1.6rem;
 }
 
+/* Painel Dossiê */
+.dossier-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.35rem;
+}
 
 .profile-pic-preview-container {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 1.5rem auto;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
   position: relative;
-  border-radius: 50%;
-  border: 3px solid var(--arasaka-medium-gray);
-  background-color: var(--arasaka-black);
+  border: 2px solid var(--arasaka-red);
+  background: var(--arasaka-bg);
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .profile-pic {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
   display: block;
 }
@@ -147,95 +209,266 @@ form input::placeholder {
   position: absolute;
   color: var(--arasaka-red);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   text-align: center;
-  line-height: 1;
+  line-height: 1.1;
   display: none;
-  padding: 0.25rem;
 }
 
+.reticle-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--arasaka-cyan);
+  border-style: solid;
+  pointer-events: none;
+}
 
+.reticle-corner.tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; }
+.reticle-corner.tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; }
+.reticle-corner.bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; }
+.reticle-corner.br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; }
 
-button[type="submit"] {
+.dossier-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.dossier-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--arasaka-muted);
+}
+
+.dossier-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--arasaka-text);
+  margin: 0.2rem 0 0.55rem 0;
+  word-break: break-word;
+}
+
+.dossier-badges {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.cyber-badge {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--arasaka-border);
+  color: var(--arasaka-text);
+}
+
+.badge-accent {
+  border-color: rgba(255, 0, 60, 0.5);
+  color: var(--arasaka-red);
+  background: rgba(255, 0, 60, 0.1);
+}
+
+.telemetry-specs {
+  border-top: 1px solid var(--arasaka-border);
+  border-bottom: 1px solid var(--arasaka-border);
+  padding: 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.spec-key {
+  color: var(--arasaka-muted);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.spec-val {
+  color: var(--arasaka-text);
+  font-size: 0.82rem;
+  text-align: right;
+  word-break: break-all;
+}
+
+.hwid-highlight {
+  color: var(--arasaka-cyan);
+}
+
+.dossier-footer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--arasaka-muted);
+}
+
+.dossier-footer p {
+  margin: 0;
+}
+
+/* Formulário */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.15rem;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  color: var(--arasaka-muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.form-group input,
+.form-group select {
   width: 100%;
-  padding: 0.85rem;
-  background-color: var(--arasaka-red);
-  color: var(--arasaka-black);
-  border: none;
-  font-size: 1.05rem;
+  padding: 0.72rem 0.85rem;
+  background-color: #090b10;
+  border: 1px solid var(--arasaka-border);
+  color: var(--arasaka-text);
+  font-size: 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--arasaka-red);
+  box-shadow: 0 0 0 2px var(--arasaka-red-soft);
+}
+
+.form-group input::placeholder {
+  color: #535b70;
+}
+
+/* Botões */
+.btn-primary,
+.btn-outline {
+  font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  margin-top: 1rem;
-  border-radius: 3px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
-button[type="button"],
-button.secondary {
-  background-color: transparent;
-  color: var(--arasaka-light-gray);
-  border: 1px solid var(--arasaka-medium-gray);
-  padding: 0.5rem 0.9rem;
-  cursor: pointer;
-  border-radius: 3px;
+.btn-primary {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--arasaka-red);
+  color: #07080b;
+  border: 1px solid var(--arasaka-red);
+  font-size: 1.02rem;
 }
 
-/* Botão Login ADM fixo */
-#btnLoginAdm {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
-  background-color: var(--arasaka-dark-gray);
-  color: var(--arasaka-light-gray);
-  border: 1px solid var(--arasaka-medium-gray);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
+.btn-primary:hover {
+  background-color: #ff2255;
 }
 
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
+.btn-outline {
+  padding: 0.48rem 0.95rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--arasaka-text);
+  border: 1px solid var(--arasaka-border);
+  font-size: 0.86rem;
+}
+
+.btn-outline:hover {
+  border-color: var(--arasaka-red);
+  color: #ffffff;
+  background-color: var(--arasaka-red-soft);
+}
+
+.btn-danger-outline:hover {
+  border-color: var(--arasaka-red);
+  background-color: rgba(255, 0, 60, 0.25);
+}
+
+/* Modais */
 .modal {
   display: none;
   position: fixed;
-  z-index: 1001;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(10, 10, 10, 0.9);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  padding: 1rem;
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(4, 5, 8, 0.86);
+  backdrop-filter: blur(5px);
+  padding: 1.5rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal.show {
-  display: block;
+  display: flex;
 }
-
-/* Conteúdo interno do modal */
 
 .modal-content {
-  background-color: var(--arasaka-dark-gray);
-  margin: 6% auto;
-  padding: 2rem;
-  border: 1px solid var(--arasaka-red);
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
-  position: relative;
-  border-radius: 6px;
+  max-width: 440px;
+  padding: 1.75rem;
+  border-color: var(--arasaka-red);
 }
 
-/* Botão fechar do modal */
+.modal-wide {
+  max-width: 600px;
+}
+
+.modal-subtitle {
+  margin: 0 0 1.2rem 0;
+  color: var(--arasaka-muted);
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.modal-actions .btn-primary {
+  width: auto;
+  margin-top: 0;
+}
 
 .close {
   position: absolute;
-  top: 0.5rem;
+  top: 0.7rem;
   right: 1rem;
-  color: var(--arasaka-light-gray);
+  background: none;
+  border: none;
+  color: var(--arasaka-muted);
   font-size: 1.6rem;
   cursor: pointer;
   line-height: 1;
@@ -245,30 +478,101 @@ button.secondary {
   color: var(--arasaka-red);
 }
 
-/* Título do modal (padrão inline no HTML, mas estilizado aqui também) */
-
-.modal-content h2 {
-  margin: 0 0 1rem 0;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--arasaka-light-gray);
-  font-size: 1.25rem;
+/* Página dedicada de Login */
+.centered-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.auth-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 2rem;
+}
+
+.auth-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.auth-box h1 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--arasaka-red);
+  padding-bottom: 0.45rem;
+}
+
+.auth-back-link {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.alert-banner {
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  border: 1px solid var(--arasaka-red);
+  background: rgba(255, 0, 60, 0.14);
+  color: #ffd0db;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 390px;
+}
+
+.toast {
+  padding: 0.85rem 1rem;
+  background: var(--arasaka-surface-elevated);
+  border: 1px solid var(--arasaka-border);
+  border-left: 4px solid var(--arasaka-cyan);
+  color: var(--arasaka-text);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  font-size: 0.95rem;
+}
+
+.toast.toast-error {
+  border-left-color: var(--arasaka-red);
+}
+
+.toast-title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 900px) {
+  .terminal-layout {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 600px) {
-  .form-container {
-    padding: 1rem;
-    width: 100%;
-    margin: 0 0.5rem;
+  body {
+    padding: 0.85rem;
   }
 
-  .arasaka-corner-logo {
-    width: 72px;
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 
-  button[type="submit"] {
-    font-size: 1rem;
+  .span-2 {
+    grid-column: span 1;
   }
 }

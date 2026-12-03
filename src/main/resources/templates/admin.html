@@ -1,55 +1,189 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>ADM Terminal - Arasaka</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datacenter ADM // Arasaka Corp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/CoresINDX.css}">
   <link rel="stylesheet" th:href="@{/CoresAdm.css}">
 </head>
-<body>
+<body class="admin-body">
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
 
-  <!-- Logo -->
-  <img src="https://i.postimg.cc/QdNJVLYr/image.png" alt="Logo da Arasaka" class="arasaka-corner-logo">
-
-  <div class="container">
-    <div style="text-align: center;">
-      <h1>Painel de Gestão de Ativos</h1>
+  <header class="corp-topbar">
+    <div class="corp-brand">
+      <img src="https://i.postimg.cc/QdNJVLYr/image.png" alt="Logo Arasaka" class="arasaka-logo">
+      <div>
+        <div class="corp-title">ARASAKA // DATACENTER ADM</div>
+        <div class="corp-subtitle">CONTROLE CENTRAL DE ATIVOS BIOMÉTRICOS</div>
+      </div>
     </div>
+
+    <div class="topbar-actions">
+      <span class="status-pill"><span class="pulse-dot"></span> SESSÃO: ADMIN</span>
+      <a th:href="@{/}" class="btn-outline">Terminal Público</a>
+      <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn-outline btn-danger-outline">Encerrar Sessão</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Faixa de Telemetria / KPIs -->
+    <section class="kpi-grid" aria-label="Indicadores do sistema">
+      <div class="cyber-card kpi-card">
+        <span class="kpi-label">ATIVOS REGISTRADOS</span>
+        <strong id="kpiTotal" class="kpi-value mono">0</strong>
+      </div>
+      <div class="cyber-card kpi-card">
+        <span class="kpi-label">ACESSO MILITAR / REALEZA</span>
+        <strong id="kpiRestrito" class="kpi-value mono accent">0</strong>
+      </div>
+      <div class="cyber-card kpi-card">
+        <span class="kpi-label">FABRICANTE LÍDER</span>
+        <strong id="kpiFabricante" class="kpi-value mono">—</strong>
+      </div>
+      <div class="cyber-card kpi-card">
+        <span class="kpi-label">EXIBIDOS NA TABELA</span>
+        <strong id="kpiFiltrados" class="kpi-value mono">0</strong>
+      </div>
+    </section>
 
     <!-- Barra de busca e filtros -->
-    <div class="controls-container">
-        <input type="text" id="search-input" class="search-input" placeholder="Buscar por Nome ou HWID do SOC...">
-        <select id="filter-select" class="filter-select">
-            <option value="ALL">Todas as Classes</option>
-            <!-- Opções de filtro serão inseridas aqui pelo JS -->
-        </select>
-    </div>
+    <section class="cyber-card controls-container">
+      <input type="text" id="search-input" class="search-input" placeholder="Buscar por Nome ou HWID do SOC...">
+      <select id="filter-select" class="filter-select" aria-label="Filtrar por classe">
+        <option value="ALL">Todas as Classes</option>
+      </select>
+      <select id="nivel-filter-select" class="filter-select" aria-label="Filtrar por nível de acesso">
+        <option value="ALL">Todos os Níveis</option>
+        <option value="PUBLICO">Público</option>
+        <option value="EMPRESARIAL">Empresarial</option>
+        <option value="MILITAR">Militar</option>
+        <option value="REALEZA">Realeza</option>
+      </select>
+    </section>
 
-    <div class="table-container">
-      <div style="overflow-x: auto;">
+    <!-- Tabela de Ativos -->
+    <section class="cyber-card table-container">
+      <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th>ID</th>
-              <th>Nome</th>
+              <th>Ativo</th>
+              <th>Idade</th>
+              <th>SOC</th>
               <th>Classe</th>
-              <th>Nível de Acesso</th>
-              <th>HWID do SOC</th>
+              <th>Nível</th>
+              <th>HWID</th>
               <th>Ações</th>
             </tr>
           </thead>
           <tbody id="admin-table-body">
             <tr>
-              <td colspan="6" style="text-align:center; padding: 2rem;">A carregar dados do Datacenter Arasaka...</td>
+              <td colspan="8" class="table-empty">Carregando dados do Datacenter Arasaka...</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
+  </main>
+
+  <!-- Modal de Edição de Ativo -->
+  <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-content cyber-card modal-wide">
+      <button type="button" class="close" id="closeEditModal" aria-label="Fechar modal">&times;</button>
+      <div class="panel-header">
+        <h2 id="editModalTitle">Editar Ativo</h2>
+        <span id="editHwidBadge" class="mono-tag">HWID</span>
+      </div>
+
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="editNome">Nome do Ativo</label>
+            <input type="text" id="editNome" maxlength="100" required>
+          </div>
+          <div class="form-group">
+            <label for="editIdade">Idade</label>
+            <input type="number" id="editIdade" min="0" max="250" required>
+          </div>
+          <div class="form-group">
+            <label for="editCriadoraSoc">Fabricante SOC</label>
+            <select id="editCriadoraSoc">
+              <option value="ARASAKA">Arasaka</option>
+              <option value="MILITECH">Militech</option>
+              <option value="BIOTECH">Biotech</option>
+              <option value="HYDRA">Hydra</option>
+              <option value="KANGTOO">Kang Too</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="editModeloSoc">Modelo do SOC</label>
+            <input type="text" id="editModeloSoc" maxlength="100" required>
+          </div>
+          <div class="form-group">
+            <label for="editClasse">Classificação Social</label>
+            <select id="editClasse">
+              <option value="EXECUTIVA">Executiva</option>
+              <option value="HACKER">Netrunner</option>
+              <option value="MILITAR">Militar</option>
+              <option value="CIVIL">Civil</option>
+              <option value="NEKO">Neko</option>
+              <option value="ELFA">Elfa</option>
+              <option value="HUMANO">Humano</option>
+              <option value="PROCURADO">Procurado</option>
+              <option value="CONTRATO_DE_CAÇADA">Contrato de Caçada</option>
+              <option value="REALEZA">Realeza</option>
+              <option value="IMIGRANTE">Imigrante</option>
+              <option value="REFUGIADO">Refugiado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editNivelAcesso">Nível de Acesso</label>
+            <select id="editNivelAcesso">
+              <option value="PUBLICO">Público</option>
+              <option value="EMPRESARIAL">Empresarial</option>
+              <option value="MILITAR">Militar</option>
+              <option value="REALEZA">Realeza</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="editCaminhoFoto">URL do Retrato Facial</label>
+            <input type="url" id="editCaminhoFoto" maxlength="500" placeholder="https://.../retrato.png">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBtn" class="btn-outline">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
     </div>
   </div>
- <script th:src="@{admin.js}"></script>
+
+  <!-- Modal de Confirmação de Exclusão -->
+  <div id="deleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-content cyber-card">
+      <button type="button" class="close" id="closeDeleteModal" aria-label="Fechar modal">&times;</button>
+      <div class="panel-header">
+        <h2 id="deleteModalTitle">Revogar Registro</h2>
+        <span class="mono-tag">IRREVERSÍVEL</span>
+      </div>
+      <p id="deleteConfirmText" class="modal-subtitle">Deseja remover permanentemente este ativo?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn-outline">Cancelar</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-primary">Confirmar Exclusão</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script th:src="@{/admin.js}"></script>
 </body>
 </html>

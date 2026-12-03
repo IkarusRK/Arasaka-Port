@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autenticação Corporativa // Arasaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/CoresINDX.css}">
+</head>
+<body class="centered-page">
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+
+  <main class="cyber-card auth-box">
+    <div class="auth-logo-wrap">
+      <img src="https://i.postimg.cc/QdNJVLYr/image.png" alt="Logo Arasaka" class="arasaka-logo">
+      <span class="mono-tag">CLEARANCE // ADMIN</span>
+    </div>
+
+    <h1>Acesso Restrito</h1>
+    <p class="modal-subtitle">Informe suas credenciais corporativas para gerenciar ativos registrados.</p>
+
+    <div th:if="${param.error}" class="alert-banner alert-error">
+      Credenciais inválidas. Acesso negado pelo servidor.
+    </div>
+
+    <form method="post" th:action="@{/login}">
+      <div class="form-group">
+        <label for="username">ID de Administrador</label>
+        <input type="text" id="username" name="username" required autofocus autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Chave de Acesso</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-primary">Entrar no Datacenter</button>
+    </form>
+
+    <div class="auth-back-link">
+      <a th:href="@{/}" class="btn-outline">Voltar ao Terminal Público</a>
+    </div>
+  </main>
+</body>
+</html>

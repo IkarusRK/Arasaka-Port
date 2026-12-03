@@ -1,67 +1,67 @@
-# Arasaka Registry  cyberpunk 2077
-## 🚀 Sobre o Projeto
-O Arasaka Registry é uma aplicação web completa para registro e gerenciamento de cidadãos, inspirada no universo de Cyberpunk 2077. O projeto permite criar, visualizar, editar e deletar registros, com funcionalidades de upload de fotos e um sistema robusto construído com Java e Spring Boot.
+# Arasaka Registry — Cyberpunk 2077 Biometric & SOC Asset Terminal
 
-Este projeto foi desenvolvido como um exercício prático para aplicar e demonstrar habilidades em desenvolvimento full-stack, desde o backend e banco de dados até o frontend e o deploy em um ambiente de nuvem.
+Aplicação web full-stack desenvolvida em **Java 21 + Spring Boot 3.5**, inspirada no universo de **Cyberpunk 2077 (Arasaka Corporation)**, para cadastro, geração/validação de HWID de chips SOC e gerenciamento administrativo de ativos biométricos.
 
-## 💻 Demonstração Ao Vivo (Live Demo)
-Você pode acessar e testar a aplicação em tempo real no seguinte link:
+---
 
-**[https://arasaka-registro.onrender.com](https://arasaka-registro.onrender.com)**
+## Principais Funcionalidades
 
-*(Observação: Por ser hospedado em um plano gratuito, o primeiro acesso pode demorar alguns segundos para "acordar" o servidor.)*
-*(1 a 2 minutos pra "ligar o servidor" e depois só apertar F5 :D)*
+- **Terminal Público de Registro (`/`):**
+  - Dossiê biométrico em tempo real que pré-visualiza os dados e retrato do ativo enquanto o operador preenche o formulário.
+  - Geração automática de **HWID hexadecimal** (`XXXX-XXXX-XXXX-XXXX-VV`) com dois dígitos verificadores posicionais (`HwidGenerator`).
+- **Painel Administrativo Protegido (`/admin`):**
+  - Autenticação real via **Spring Security** (`BCrypt`, sessão, CSRF token e página `/login`).
+  - Indicadores em tempo real (total de ativos, acessos restritos, fabricante líder), filtros por classe/nível/busca, modal de **edição (`PUT`)** e confirmação de **exclusão (`DELETE`)**.
+- **API REST Validada e Segura:**
+  - DTOs em Java `record` (`CidadaoRequestDTO` / `CidadaoResponseDTO`) sem expor campos internos (`password`, `role`).
+  - Validação com Jakarta Bean Validation e tratamento global de erros (`@RestControllerAdvice`).
 
-## 📸 Screenshots
-<p align="center">
-  <em>Tela de Registro de Cidadãos</em><br>
-  <img src="https://i.postimg.cc/mk57C48Z/image.png" alt="Tela de Registro" width="70%"/>
-</p>
-<p align="center">
-  <em>Listagem de Cidadãos Registrados</em><br>
-  <img src="https://i.postimg.cc/tRYDkRVN/image.png" alt="Listagem de Cidadãos" width="70%"/>
-</p>
+---
 
+## Tecnologias Utilizadas
 
-## ✨ Tecnologias Utilizadas (Tech Stack)
-Este projeto foi construído com as seguintes tecnologias:
+- **Backend:** Java 21, Spring Boot 3.5.3, Spring Web, Spring Data JPA, Spring Security, Bean Validation
+- **Frontend:** Thymeleaf, HTML5, CSS3 (tema Arasaka chanfrado + grid tático), JavaScript ES6+
+- **Banco de Dados:** PostgreSQL (produção/Docker) e H2 em modo PostgreSQL (perfil `dev` e testes)
+- **Build & Testes:** Maven Wrapper (`mvnw` / `mvnw.cmd`), JUnit 5, Spring MockMvc, Docker & Docker Compose
 
-- **Backend:**
-  - [Java 21](https://www.oracle.com/java/)
-  - [Spring Boot 3](https://spring.io/projects/spring-boot)
-  - [Spring Data JPA (Hibernate)](https://spring.io/projects/spring-data-jpa)
-  - [Maven](https://maven.apache.org/)
-- **Frontend:**
-  - [Thymeleaf](https://www.thymeleaf.org/) (Motor de Templates Java)
-  - HTML5 & CSS3
-  - JavaScript
-- **Banco de Dados:**
-  - [PostgreSQL](https://www.postgresql.org/)
-  - [MySQL](https://www.mysql.com/) [Fase de testes]
-- **Infraestrutura & Deploy:**
-  - [Docker](https://www.docker.com/)
-  - [Render](https://render.com/) (Hospedagem da Aplicação e do Banco de Dados)
-  - [Git & GitHub](https://github.com/)
+---
 
-## ⚙️ Como Executar o Projeto Localmente
+## Como Executar Localmente
 
-Siga os passos abaixo para rodar a aplicação no seu ambiente de desenvolvimento:
+### Opção 1 — Modo rápido sem banco externo (Perfil `dev` com H2)
+Requer apenas **Java 21** instalado (não precisa instalar Maven nem PostgreSQL):
 
-1.  **Clone o repositório:**
-    ```bash
-    git clone https://github.com/IkarusRK/Arasaka-Port.git
-    cd Arasaka-Port
-    ```
-2.  **Configure o Banco de Dados Local:**
-    - Crie um banco de dados PostgreSQL local.
-    - Renomeie o arquivo `application.properties` para usar suas credenciais locais (ou use perfis do Spring).
-3.  **Execute a Aplicação:**
-    - Use o Maven para iniciar o servidor Spring Boot.
-    ```bash
-    mvn spring-boot:run
-    ```
-4.  **Acesse no Navegador:**
-    - Abra seu navegador e acesse `http://localhost:8080`.
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
 
-## 👨‍💻 Autor
-- **Ikarus** - [GitHub](https://github.com/IkarusRK)
+Acesse:
+- Terminal Público: `http://localhost:8080`
+- Painel Administrativo: `http://localhost:8080/admin` (usuário padrão: `admin` / senha: `arasaka2077`)
+
+### Opção 2 — Docker Compose (App + PostgreSQL)
+1. Copie `.env.example` para `.env` e ajuste as senhas se desejar.
+2. Execute:
+   ```powershell
+   docker compose up --build
+   ```
+
+---
+
+## Testes Automatizados
+
+```powershell
+.\mvnw.cmd test
+```
+
+A suíte cobre:
+- `HwidGeneratorTest`: formato, prevenção de colisão com modelo vazio e validação de dígitos verificadores.
+- `CidadaoServiceTest`: cadastro, atualização preservando HWID, buscas com nomes duplicados e estatísticas.
+- `CidadaoControllerSecurityTest`: validação de entrada (`400`), bloqueio de rotas administrativas sem autenticação e fluxo autenticado completo (`GET`, `PUT`, `DELETE`).
+
+---
+
+## Autor
+
+- **Daniel Mata Reis (Ikarus)** — [GitHub](https://github.com/IkarusRK)

@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: arasaka-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-arasaka_db}
+      POSTGRES_USER: ${DB_USER:-arasaka}
+      POSTGRES_PASSWORD: ${DB_PASS:-arasaka}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - arasaka_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-arasaka} -d ${DB_NAME:-arasaka_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: arasaka-registry
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-arasaka_db}
+      DB_USER: ${DB_USER:-arasaka}
+      DB_PASS: ${DB_PASS:-arasaka}
+      ARASAKA_ADMIN_USER: ${ARASAKA_ADMIN_USER:-admin}
+      ARASAKA_ADMIN_PASS: ${ARASAKA_ADMIN_PASS:-arasaka2077}
+
+volumes:
+  arasaka_pgdata:
