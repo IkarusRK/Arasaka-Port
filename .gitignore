@@ -15,7 +15,11 @@ buildNumber.properties
 *.iws
 .classpath
 .project
-.settings
+.settings/
+.vscode/
 
-# Log files
+# Runtime / Env / Compiled artifacts
+uploads/
+.env
+*.class
 *.log

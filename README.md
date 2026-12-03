@@ -49,8 +49,8 @@ Siga os passos abaixo para rodar a aplicação no seu ambiente de desenvolviment
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-    cd seu-repositorio
+    git clone https://github.com/IkarusRK/Arasaka-Port.git
+    cd Arasaka-Port
     ```
 2.  **Configure o Banco de Dados Local:**
     - Crie um banco de dados PostgreSQL local.
